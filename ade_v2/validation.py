@@ -56,7 +56,8 @@ def compare_out_of_sample(rows: list[Snapshot], *, train_end: str) -> Comparison
     if any(a >= b for a, b in zip(days, days[1:])):
         raise ValueError("Dates must be strictly increasing")
     for row in rows:
-        if not all(isfinite(x) and x > 0 for x in
+        if not all(not isinstance(x, bool) and isinstance(x, (int, float))
+                   and isfinite(x) and x > 0 for x in
                    (row.baseline_nav, row.candidate_nav, row.benchmark_close)):
             raise ValueError("Missing, nonfinite or nonpositive values are forbidden")
     baseline = _metrics([row.baseline_nav for row in rows])
